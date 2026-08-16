@@ -1,0 +1,363 @@
+
+    <!-- =========================================
+         DSL RUNTIME
+    ========================================== -->
+
+    <script>
+
+    const DSLRuntime = {
+
+        /*
+        ==========================================
+        COMPILE
+        ==========================================
+        */
+
+        compile(code) {
+
+            console.log(
+                "[DSL] Compilando..."
+            );
+
+
+            const project =
+                this.parseProject(code);
+
+
+            if (!project) {
+
+                console.error(
+                    "[DSL] Project não encontrado."
+                );
+
+                return;
+
+            }
+
+
+            console.log(
+                "[DSL] Project:",
+                project
+            );
+
+
+            this.parseScroll(
+                code,
+                project
+            );
+
+
+            this.parseRotate(
+                code,
+                project
+            );
+
+
+            console.log(
+                "[DSL] Runtime ativo."
+            );
+
+        },
+
+
+        /*
+        ==========================================
+        PROJECT
+        ==========================================
+        */
+
+        parseProject(code) {
+
+            const match =
+                code.match(
+                    /this\.project\s*\(\s*id\s*=\s*["']([^"']+)["']\s*\)/
+                );
+
+
+            if (!match) {
+
+                return null;
+
+            }
+
+
+            return match[1];
+
+        },
+
+
+        /*
+        ==========================================
+        TARGET
+        ==========================================
+        */
+
+        target(
+            projectId,
+            element
+        ) {
+
+            const project =
+                document.getElementById(
+                    projectId
+                );
+
+
+            if (!project) {
+
+                console.error(
+                    "[DSL] #" +
+                    projectId +
+                    " não existe."
+                );
+
+                return null;
+
+            }
+
+
+            const target =
+                project.querySelector(
+                    element
+                );
+
+
+            if (!target) {
+
+                console.error(
+                    "[DSL] " +
+                    element +
+                    " não encontrado."
+                );
+
+                return null;
+
+            }
+
+
+            return target;
+
+        },
+
+
+        /*
+        ==========================================
+        SCROLL
+        ==========================================
+        */
+
+        parseScroll(
+            code,
+            projectId
+        ) {
+
+            const match =
+                code.match(
+                    /gsap\.move\.([a-zA-Z0-9_-]+)\.when\.scroll\s*\(\s*y\s*\)\s*\{([\s\S]*?)\}/
+                );
+
+
+            if (!match) {
+
+                return;
+
+            }
+
+
+            const content =
+                match[2];
+
+
+            const colorMatch =
+                content.match(
+                    /background\.color\s*=\s*["']([^"']+)["']/
+                );
+
+
+            if (!colorMatch) {
+
+                return;
+
+            }
+
+
+            const color =
+                colorMatch[1];
+
+
+            window.addEventListener(
+                "scroll",
+                () => {
+
+                    if (
+                        window.scrollY > 0
+                    ) {
+
+                        document.body.style.background =
+                            color;
+
+                    }
+
+                    else {
+
+                        document.body.style.background =
+                            "#111";
+
+                    }
+
+                }
+            );
+
+        },
+
+
+        /*
+        ==========================================
+        ROTATE
+        ==========================================
+        */
+
+        parseRotate(
+            code,
+            projectId
+        ) {
+
+            const match =
+                code.match(
+                    /gsap\.move\.([a-zA-Z0-9_-]+)\.to\.rotate\.in\s*=\s*\(\s*([0-9.-]+)\s*\)/
+                );
+
+
+            if (!match) {
+
+                return;
+
+            }
+
+
+            const element =
+                match[1];
+
+
+            const degrees =
+                Number(
+                    match[2]
+                );
+
+
+            const target =
+                this.target(
+                    projectId,
+                    element
+                );
+
+
+            if (!target) {
+
+                return;
+
+            }
+
+
+            let active = false;
+
+
+            window.addEventListener(
+                "scroll",
+                () => {
+
+
+                    /*
+                    =================================
+                    ATIVA
+                    =================================
+                    */
+
+                    if (
+                        window.scrollY > 50 &&
+                        !active
+                    ) {
+
+                        active = true;
+
+
+                        gsap.to(
+                            target,
+                            {
+
+                                rotation:
+                                    degrees,
+
+                                duration:
+                                    1,
+
+                                ease:
+                                    "power2.out"
+
+                            }
+                        );
+
+                    }
+
+
+                    /*
+                    =================================
+                    RESET
+                    =================================
+                    */
+
+                    if (
+                        window.scrollY <= 50 &&
+                        active
+                    ) {
+
+                        active = false;
+
+
+                        gsap.to(
+                            target,
+                            {
+
+                                rotation: 0,
+
+                                duration:
+                                    0.6,
+
+                                ease:
+                                    "power2.out"
+
+                            }
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+    };
+
+
+
+    /*
+    ==============================================
+                    BOOT DSL
+    ==============================================
+    */
+
+    const dsl =
+        document.querySelector(
+            'script[type="text/dsl"]'
+        );
+
+
+    if (dsl) {
+
+        DSLRuntime.compile(
+            dsl.textContent
+        );
+
+    }
+
+    </script>

@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DSL Browser</title>
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 200vh;
+
+            background: #111;
+
+            font-family: Arial, sans-serif;
+
+            transition:
+                background 0.4s ease;
+
+        }
+
+
+        #nice {
+
+            padding: 100px 40px;
+
+        }
+
+
+        h1 {
+
+            display: inline-block;
+
+            color: white;
+
+            font-size: 90px;
+
+            margin: 0;
+
+            transform-origin: center;
+
+        }
+
+
+        .space {
+
+            height: 120vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: white;
+
+            font-size: 20px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         PROJECT
+    ========================================== -->
+
+    <main id="nice">
+
+        <h1>NICE</h1>
+
+        <div class="space">
+
+            Scroll ↓
+
+        </div>
+
+    </main>

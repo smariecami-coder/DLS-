@@ -1,0 +1,19 @@
+ <!-- =========================================
+         DSL
+    ========================================== -->
+
+    <script type="text/dsl">
+
+from gsap include in this.project(id="nice") {
+
+    gsap.move.h1.when.scroll(y) {
+
+        background.color = "red"
+
+    }
+
+    gsap.move.h1.to.rotate.in = (360)
+
+}
+
+    </script>
